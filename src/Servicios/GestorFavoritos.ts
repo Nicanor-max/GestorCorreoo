@@ -4,11 +4,13 @@ import { IGestorBandejas } from '../Interfaces/IGestorBandeja';
 import { IGestorFavoritos } from '../Interfaces/IGestorFavoritos';
 
 // RF-09: favoritos como vista especial, sin mover correos de bandeja
+// SOLID S (responsabilidad única): esta clase solo maneja favoritos (marcar, quitar y la vista).
 export class GestorFavoritos implements IGestorFavoritos {
   private _gestor: IGestorBandejas;
   private _fuente: IFuenteCorreos;
 
-  // segregación de interfaces: para marcar usa el gestor, para la vista solo la fuente de lectura
+  // SOLID I (segregación de interfaces): para marcar usa el gestor, para la vista solo la fuente de lectura
+  // SOLID D (inversión de dependencias): las dos dependencias son interfaces y llegan por constructor
   constructor(gestor: IGestorBandejas, fuente: IFuenteCorreos) {
     this._gestor = gestor;
     this._fuente = fuente;

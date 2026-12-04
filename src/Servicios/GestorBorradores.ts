@@ -7,9 +7,11 @@ import { IGestorBorradores } from '../Interfaces/IGestorBorradores';
 import { Validar } from '../Validar';
 
 // RF-07: borradores que se pueden guardar incompletos, editar y recuperar
+// SOLID S (responsabilidad única): esta clase solo maneja borradores (guardar, editar, recuperar).
 export class GestorBorradores implements IGestorBorradores {
   private _gestor: IGestorBandejas;
 
+  // SOLID D (inversión de dependencias): recibe la interfaz IGestorBandejas por constructor, no crea el gestor
   constructor(gestor: IGestorBandejas) {
     this._gestor = gestor;
   }

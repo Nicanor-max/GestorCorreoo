@@ -35,7 +35,7 @@ export class Usuario implements IUsuario {
   private _filtros: IGestorFiltros;
   private _estadisticas: IEstadisticasCorreos;
 
-  // inversión de dependencias: recibe su agenda, su buzón y los criterios ya armados
+  // SOLID D (inversión de dependencias): recibe su agenda, su buzón y los criterios ya armados
   constructor(
     contacto: IContactoConsulta,
     agenda: IAgendaConsulta & IAgendaModificacion,
@@ -47,6 +47,8 @@ export class Usuario implements IUsuario {
     this._agenda = agenda;
     this._bandejas = bandejas;
     // todos los servicios del usuario trabajan sobre SU buzón
+    // SOLID D, punto a mejorar: estos servicios se crean con new (clases concretas).
+    // Lo ideal sería construirlos en FabricaUsuarios y pasarlos ya armados.
     this._borradores = new GestorBorradores(bandejas);
     this._envio = new ServicioEnvio(bandejas);
     this._lectura = new GestorLectura(bandejas);

@@ -2,6 +2,8 @@ import { BandejaBase } from './BandejaBase';
 import { TipoBandeja } from '../TipoBandeja';
 import { ICorreoBandeja } from '../Interfaces/ICorreoBandeja';
 
+// SOLID L (sustitución de Liskov): se puede usar donde se espera una BandejaBase o una IBandeja,
+// porque amplía las reglas (acepta Borradores) sin romper el contrato de recibir.
 // herencia + polimorfismo: además de las reglas de la base,
 // recibe los borradores que se envían
 export class BandejaEnviados extends BandejaBase {

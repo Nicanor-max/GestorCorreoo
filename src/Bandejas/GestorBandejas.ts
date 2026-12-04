@@ -21,13 +21,14 @@ export class GestorBandejas implements IGestorBandejas, IFuenteCorreos {
   // cada tipo de bandeja apunta a su bandeja
   private _bandejas: Map<TipoBandeja, IBandeja> = new Map();
 
-  // inversión de dependencias: recibe las bandejas, no las crea
+  // SOLID D (inversión de dependencias): recibe las bandejas, no las crea
   constructor(bandejas: IBandeja[]) {
     bandejas.forEach((bandeja) => this.registrarBandeja(bandeja));
     const faltantes = TIPOS_OBLIGATORIOS.filter((tipo) => !this._bandejas.has(tipo));
     Validar(faltantes.length === 0, 'El gestor necesita las bandejas Entrada, Enviados, Borradores y Eliminados');
   }
-   //solid L mejor ejemplo
+  // SOLID L (sustitución de Liskov), mejor ejemplo: recibir se llama sobre una IBandeja sin saber cuál es;
+  // cualquier bandeja hija (Entrada, Enviados, Borradores, Eliminados) puede reemplazar a otra y funciona igual
   public agregar(correo: ICorreoBandeja, destino: TipoBandeja): void {
     Validar(this.ubicacionDe(correo.getId()) === null, `El correo ${correo.getId()} ya existe en el gestor`);
     this.getBandeja(destino).recibir(correo, null);

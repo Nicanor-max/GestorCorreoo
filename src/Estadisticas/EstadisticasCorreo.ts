@@ -21,6 +21,8 @@ export class EstadisticasCorreos implements IEstadisticasCorreos {
   }
 
   // map: de cada correo me quedo con su asunto
+  // LAMBDA: (correo) => correo.getAsunto() es una función anónima que map aplica a cada correo.
+  // FUNCIÓN PURA (la lambda): no modifica el correo y devuelve una lista nueva.
   public asuntosDe(tipo: TipoBandeja): string[] {
     return this.correosDe(tipo).map((correo) => correo.getAsunto());
   }
@@ -38,6 +40,7 @@ export class EstadisticasCorreos implements IEstadisticasCorreos {
   }
 
   // reduce: va sumando 1 por cada no leído
+ 
   public contarNoLeidos(tipo: TipoBandeja): number {
     return this.correosDe(tipo).reduce((total, correo) => (correo.estaLeido() ? total : total + 1), 0);
   }
@@ -48,6 +51,7 @@ export class EstadisticasCorreos implements IEstadisticasCorreos {
   }
 
   // reduce + Map: cuántos correos mandó cada remitente
+ 
   public correosPorRemitente(tipo: TipoBandeja): Map<string, number> {
     return this.correosDe(tipo).reduce((conteo, correo) => {
       const email = correo.getEmailRemitente();

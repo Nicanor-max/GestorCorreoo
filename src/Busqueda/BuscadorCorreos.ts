@@ -10,7 +10,7 @@ export class BuscadorCorreos implements IBuscadorCorreos {
   private _fuente: IFuenteCorreos;
   private _criterios: ICriterioBusqueda[] = [];
 
-  // inversión de dependencias: recibe la fuente y los criterios
+  // SOLID D (inversión de dependencias): recibe la fuente y los criterios (interfaces), no los crea
   constructor(fuente: IFuenteCorreos, criterios: ICriterioBusqueda[]) {
     Validar(criterios.length > 0, 'El buscador necesita al menos un criterio');
     this._fuente = fuente;

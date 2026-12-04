@@ -6,10 +6,11 @@ import { IServicioEnvio } from '../Interfaces/IServicioEnvio';
 import { Validar } from '../Validar';
 
 // RF2 envío simulado de correos
+// SOLID S (responsabilidad única): esta clase solo se ocupa de enviar (validar y mover a Enviados).
 export class ServicioEnvio implements IServicioEnvio {
   private _gestor: IGestorBandejas;
 
-  // inversión de dependencias: trabaja sobre la interfaz del gestor
+  // SOLID D (inversión de dependencias): trabaja sobre la interfaz del gestor
   constructor(gestor: IGestorBandejas) {
     this._gestor = gestor;
   }

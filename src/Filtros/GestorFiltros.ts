@@ -12,7 +12,8 @@ export class GestorFiltros implements IGestorFiltros {
   private _filtros: Map<string, IFiltro> = new Map();
   private _fuente: IFuenteCorreos;
 
-  // inversión de dependencias: solo necesita poder LEER correos
+  // SOLID D (inversión de dependencias): solo necesita poder LEER correos
+  // SOLID I (segregación de interfaces): por eso depende de IFuenteCorreos y no del gestor completo
   constructor(fuente: IFuenteCorreos) {
     this._fuente = fuente;
   }
